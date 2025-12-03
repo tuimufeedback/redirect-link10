@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tối ưu iOS / Android – Không khung xanh</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    text-align: center;
+}
+
+/* XÓA KHUNG XANH */
+*:focus {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+textarea, input {
+    -webkit-tap-highlight-color: transparent;
+    border: none;
+    width: 100%;
+    font-size: 20px;
+    padding: 12px;
+    border-radius: 10px;
+    background: #f2f2f2;
+}
+
+textarea:focus, input:focus {
+    outline: none !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* IOS BLOCK */
+#iosBox {
+    display: none;
+    margin-top: 20px;
+}
+
+/* ANDROID BLOCK */
+#androidBox {
+    display: none;
+    margin-top: 20px;
+}
+
+.btn {
+    padding: 16px 20px;
+    background: #ff5722;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 20px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+<h2>Liên kết mở nhanh</h2>
+
+<!-- iOS -->
+<div id="iosBox">
+    <p>Nhấn để bôi đen liên kết:</p>
+    <textarea id="iosText" rows="2">https://beacons.ai/tuimufeedback</textarea>
+</div>
+
+<!-- Android -->
+<div id="androidBox">
+    <p>Nhấn nút để mở liên kết:</p>
+    <button class="btn" onclick="window.location.href='https://beacons.ai/tuimufeedback'">
+        Mở liên kết
+    </button>
+</div>
+
+<script>
+function isIOS() {
+    return /iPhone|iPad|iPod/i.test(navigator.userAgent);
+}
+
+function isAndroid() {
+    return /Android/i.test(navigator.userAgent);
+}
+
+window.onload = () => {
+    if (isIOS()) {
+        document.getElementById("iosBox").style.display = "block";
+        const t = document.getElementById("iosText");
+        setTimeout(() => {
+            t.focus();
+            t.select();
+        }, 300);
+    } else if (isAndroid()) {
+        document.getElementById("androidBox").style.display = "block";
+    } else {
+        // fallback desktop
+        document.getElementById("androidBox").style.display = "block";
+    }
+};
+</script>
+
+</body>
+</html>
